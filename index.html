@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYC Gov Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool: a public field map of city government, calm and exact
+   IDEA the city seal: a round civic dial, City Hall at its heart, portfolio names lettered on the rim
+   PICTURE orbit map; bubbles sized by budget or headcount, rings = distance from the Mayor
+   COLOUR white ground, flag-blue ink, flag orange for City Hall, one hue per portfolio
+   TYPE Libre Franklin 800 + Public Sans
+   LAYOUT slim top bar, map fills the screen, dossier panel on the right; bottom sheet on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1426);--ink:light-dark(#0d1b33,#e8eef8);--mute:light-dark(#566176,#9aa7bd);--line:light-dark(#d8dde7,#26344f);--panel:light-dark(#f4f6fa,#0f1c34);--card:light-dark(#ffffff,#14233f);--on:light-dark(#ffffff,#0a1426);--blue:light-dark(#0b3d91,#8fb3ff);--orange:light-dark(#e8590c,#ff8a3d);--c-hall:light-dark(#e8590c,#ff8a3d);--c-core:light-dark(#c2410c,#ffb07a);--c-safety:light-dark(#1d4ed8,#6f9bff);--c-hhs:light-dark(#a3215f,#f07ab4);--c-econ:light-dark(#0f7273,#3fc7c2);--c-ops:light-dark(#7a4f17,#d9a25f);--c-edu:light-dark(#2d6f30,#72cf76);--c-elect:light-dark(#5b6678,#a9b4c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px max(16px,2vw);border-bottom:2px solid var(--blue);background:var(--bg);z-index:3}
+h1{font:800 22px/1.05 "Libre Franklin",sans-serif;letter-spacing:-.02em;margin:0;color:var(--blue);white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:0 14px;min-height:40px;cursor:pointer;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+.srch{position:relative;flex:1 1 220px;max-width:380px}
+.srch input{width:100%;min-height:40px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.res{position:absolute;top:44px;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:8px;list-style:none;margin:0;padding:4px;z-index:9;max-height:60vh;overflow:auto;box-shadow:0 8px 24px rgb(0 0 0/.12)}
+.res button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;cursor:pointer}
+.res button:hover,.res button:focus{background:var(--panel)}
+.res small{color:var(--mute);white-space:nowrap}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.stage{position:relative;flex:1;overflow:hidden}
+#svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#svg:active{cursor:grabbing}
+.ringl{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 8}
+.rim{fill:none;stroke:var(--blue);stroke-width:3}
+.rimtxt{fill:var(--mute);font-family:"Libre Franklin",sans-serif;font-weight:700}
+g.n{cursor:pointer;transition:opacity .2s}
+g.n.dim{opacity:.13}
+circle.b{stroke:var(--bg);stroke-width:2}
+g.n.sel circle.b{stroke:var(--ink)}
+g.n:focus{outline:none}g.n:focus-visible circle.b{stroke:var(--orange)}
+text.in{fill:var(--on);font-weight:700;text-anchor:middle;pointer-events:none}
+text.d1,text.d2{fill:var(--on);text-anchor:middle;pointer-events:none}
+text.out{fill:var(--ink);font-weight:600;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.legend{position:absolute;left:12px;bottom:12px;right:72px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.chip{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:17px;background:var(--card);cursor:pointer;font-size:13px;font-weight:600}
+.chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.note{pointer-events:none;flex-basis:100%;font-size:13px;color:var(--mute);margin:2px 0 0}
+.zoomb{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
+.zoomb button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:20px;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:13px;z-index:5;max-width:260px}
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1px solid var(--line);overflow:auto;transform:translateX(102%);transition:transform .25s;z-index:4}
+#panel.open{transform:none}
+.pin{padding:18px 20px 40px}
+.ph{display:flex;align-items:flex-start;gap:10px}
+.ph h2{font:800 28px/1.08 "Libre Franklin",sans-serif;letter-spacing:-.02em;margin:4px 0 0;flex:1;text-wrap:balance}
+.x{width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:18px;flex:none}
+.kick{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+.kick i{width:10px;height:10px;border-radius:50%}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stats div{background:var(--card);padding:10px 12px}
+.stats b{display:block;font:800 24px/1.1 "Libre Franklin",sans-serif;white-space:nowrap}
+.stats span{font-size:13px;color:var(--mute)}
+.fine{font-size:13px;color:var(--mute);margin:4px 0 0}
+section{margin-top:20px}
+section h3{display:flex;align-items:baseline;gap:8px;font-size:16px;margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+section h3 small{font-weight:500;color:var(--mute);font-size:13px}
+ul.its{list-style:none;margin:0;padding:0}
+.it{display:flex;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.it b{font-weight:600}.it .sub{display:block;color:var(--mute);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 6px;font-size:13px;color:var(--mute);flex:none;max-width:45%}
+.meta time{white-space:nowrap}
+.tag{border:1px dashed var(--orange);color:var(--orange);border-radius:10px;padding:1px 8px;font-size:12px;white-space:nowrap}
+.asof{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.empty{color:var(--mute);font-size:14px;margin:6px 0}
+@media(max-width:760px){.legend{flex-wrap:nowrap;overflow-x:auto;right:64px;pointer-events:auto;padding-bottom:4px}.chip{flex:none}#panel{top:auto;left:0;width:auto;height:60%;border-left:0;border-top:2px solid var(--blue);transform:translateY(102%);border-radius:14px 14px 0 0}.legend .note{display:none}h1{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#panel,g.n{transition:none}}
+</style></head><body>
+<header class="bar">
+  <h1>NYC Gov Map</h1>
+  <div class="seg" role="group" aria-label="Size bubbles by"><button id="mBud" aria-pressed="true">Budget</button><button id="mHc" aria-pressed="false">Headcount</button></div>
+  <div class="srch"><input id="q" type="search" placeholder="Search agencies, people, software" autocomplete="off" aria-label="Search"><ul class="res" id="res" hidden></ul></div>
+  <span class="asof" id="asof">Loading data…</span>
+</header>
+<main class="stage" id="stage">
+  <svg id="svg" aria-label="Orbit map of New York City government"></svg>
+  <div class="legend" id="legend"></div>
+  <div class="zoomb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Fit whole map" style="font-size:14px">Fit</button></div>
+  <div class="tip" id="tip" hidden></div>
+  <aside id="panel" aria-label="Agency details"><div class="pin" id="pin"></div></aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${MON[+m[2]-1]} ${+m[3]}, ${m[1]}`:''};
+const fmtB=v=>!isFinite(v)?'—':v>=1000?'$'+(v/1000).toFixed(v>=10000?0:1)+'B':'$'+Math.round(v)+'M';
+const fmtH=v=>!isFinite(v)?'—':Math.round(v).toLocaleString('en-US');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CL={hall:{n:'City Hall',s:'City Hall',ring:0},core:{n:"Mayor's office",s:"Mayor's office",ring:1},safety:{n:'Public safety',s:'Safety',ring:2},hhs:{n:'Health & human services',s:'Health & services',ring:2},econ:{n:'Housing, planning & economy',s:'Housing & economy',ring:2},ops:{n:'Operations & infrastructure',s:'Operations',ring:2},edu:{n:'Education & culture',s:'Education',ring:2},elect:{n:'Independently elected',s:'Elected',ring:3}};
+const RING=[0,250,570,905],RIM=1010;
+// Each section: data key, heading, field shown bold, field shown below it
+const SECS=[{k:'people',t:'Key people',a:'name',b:'title'},{k:'software',t:'Software they use',a:'name',b:'use'},{k:'facts',t:'Facts',a:'text',b:'source'},{k:'priorities',t:'What they care about',a:'text',b:'context'}];
+let data=[],metric='budget',sel=null,hl=null,hits=null,K=1,nodes=[];
+const pos={},SECT=[];
+
+function clean(a){const g=CL[a.group]&&(a.group==='hall')===(a.id==='hall')?a.group:'ops';
+  const list=k=>Array.isArray(a[k])?a[k].filter(x=>x&&typeof x==='object'):[];
+  return{id:String(a.id),short:String(a.short||a.id),name:String(a.name||a.short||a.id),cl:g,bud:+a.budget_millions,hc:+a.headcount,people:list('people'),software:list('software'),facts:list('facts'),priorities:list('priorities')}}
+
+function layout(){const list=data.map(a=>({...a})),key=metric==='budget'?'bud':'hc';
+  const mx=Math.max(1,...list.filter(a=>a.cl!=='hall').map(a=>a[key]||0)),k=140/Math.sqrt(mx);
+  list.forEach(a=>{a.ring=CL[a.cl].ring;a.v=a[key]||0;a.r=a.cl==='hall'?66:15+k*Math.sqrt(Math.max(0,a.v))});
+  const r2=Object.keys(CL).filter(c=>CL[c].ring===2),w={};let tot=0;
+  r2.forEach(c=>{w[c]=list.filter(a=>a.cl===c).reduce((s,a)=>s+2*a.r+36,0)||90;tot+=w[c]});
+  let ang=-Math.PI/2-w[r2[0]]/tot*Math.PI;SECT.length=0;
+  r2.forEach(c=>{const span=w[c]/tot*2*Math.PI;SECT.push({c,a0:ang,a1:ang+span});
+    const mem=list.filter(a=>a.cl===c).sort((x,y)=>y.v-x.v),ord=[];mem.forEach((m,i)=>i%2?ord.push(m):ord.unshift(m));
+    ord.forEach((m,i)=>m.ta=ang+span*(i+.5)/ord.length);ang+=span});
+  [1,3].forEach(rg=>{const mem=list.filter(a=>a.ring===rg);mem.forEach((m,i)=>m.ta=-Math.PI/2+2*Math.PI*(i+.5)/mem.length)});
+  list.forEach(a=>{const R=RING[a.ring];a.ta=a.ta||0;a.tx=R*Math.cos(a.ta);a.ty=R*Math.sin(a.ta);const p=pos[a.id];a.x=p?p.x:a.tx;a.y=p?p.y:a.ty;if(a.cl==='hall'){a.fx=0;a.fy=0}});
+  const sim=d3.forceSimulation(list).force('r',d3.forceRadial(a=>RING[a.ring],0,0).strength(.35)).force('x',d3.forceX(a=>a.tx).strength(.12)).force('y',d3.forceY(a=>a.ty).strength(.12)).force('c',d3.forceCollide(a=>a.r+8).iterations(3)).stop();
+  for(let i=0;i<320;i++)sim.tick();
+  nodes=list}
+
+const svg=d3.select('#svg'),svgEl=$('#svg'),root=svg.append('g');
+const gW=root.append('g'),gR=root.append('g'),gN=root.append('g');
+let raf=0;
+const zoom=d3.zoom().scaleExtent([.12,14]).on('zoom',e=>{root.attr('transform',e.transform);K=e.transform.k;if(!raf)raf=requestAnimationFrame(()=>{raf=0;onZoom()})});
+svg.call(zoom).on('dblclick.zoom',null);
+
+const arc=(r,a0,a1,rev)=>{const p=a=>`${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`,lg=a1-a0>Math.PI?1:0;return rev?`M${p(a1)} A${r} ${r} 0 ${lg} 0 ${p(a0)}`:`M${p(a0)} A${r} ${r} 0 ${lg} 1 ${p(a1)}`};
+function drawFrame(){
+  gW.selectAll('path').data(SECT,d=>d.c).join('path').attr('fill',d=>`var(--c-${d.c})`).attr('fill-opacity',.07)
+    .attr('d',d=>{const a=360,b=RIM-28;const P=(r,t)=>`${r*Math.cos(t)} ${r*Math.sin(t)}`,lg=d.a1-d.a0>Math.PI?1:0;return `M${P(a,d.a0)} L${P(b,d.a0)} A${b} ${b} 0 ${lg} 1 ${P(b,d.a1)} L${P(a,d.a1)} A${a} ${a} 0 ${lg} 0 ${P(a,d.a0)}Z`});
+  gR.selectAll('circle.ringl').data(RING.slice(1)).join('circle').attr('class','ringl').attr('r',d=>d);
+  gR.selectAll('circle.rim').data([RIM]).join('circle').attr('class','rim').attr('r',d=>d);
+  const defs=gR.selectAll('defs').data([0]).join('defs');
+  defs.selectAll('path').data(SECT,d=>d.c).join('path').attr('id',d=>'arc-'+d.c).attr('d',d=>{const m=(d.a0+d.a1)/2,bot=Math.sin(m)>0.15;return arc(bot?RIM+44:RIM+20,d.a0,d.a1,bot)});
+  gR.selectAll('text.rimtxt').data(SECT,d=>d.c).join(e=>{const t=e.append('text').attr('class','rimtxt');t.append('textPath').attr('startOffset','50%').attr('text-anchor','middle');return t}).select('textPath').attr('href',d=>'#arc-'+d.c).attr('fill',d=>`var(--c-${d.c})`)}
+
+function drawNodes(anim){
+  const g=gN.selectAll('g.n').data(nodes,d=>d.id).join(en=>{const e=en.append('g').attr('class','n').attr('tabindex',0).attr('role','button');
+    e.attr('transform',d=>`translate(${d.x},${d.y})`);
+    e.append('circle').attr('class','b');['in','d1','d2','out'].forEach(c=>e.append('text').attr('class',c));
+    e.on('click',(ev,d)=>select(d.id)).on('keydown',(ev,d)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(d.id)}})
+     .on('pointerenter pointermove',tipOn).on('pointerleave',()=>$('#tip').hidden=true);return e});
+  g.attr('aria-label',d=>d.name);
+  const T=anim&&!reduce?t=>t.transition().duration(650):t=>t;
+  T(g).attr('transform',d=>`translate(${d.x},${d.y})`);
+  T(g.select('circle.b')).attr('r',d=>d.r);
+  g.select('circle.b').attr('fill',d=>`var(--c-${d.cl})`);
+  nodes.forEach(n=>pos[n.id]={x:n.x,y:n.y});
+  styleNodes();onZoom()}
+function styleNodes(){gN.selectAll('g.n').classed('sel',d=>d.id===sel).classed('dim',d=>(hits&&!hits.has(d.id))||(hl&&d.cl!==hl&&!(hits&&hits.has(d.id))))}
+const tw=(s,fs)=>s.length*fs*.58;
+function onZoom(){
+  gN.selectAll('g.n').each(function(d){const s=d.r*K,g=d3.select(this),fs=Math.min(17,Math.max(11,s*.36));
+    const inside=tw(d.short,fs)<=s*1.75&&s>=14,big=s>=86;
+    g.select('text.in').attr('font-size',fs/K).attr('y',big?-fs*.55/K:0).attr('dy','.35em').text(inside?d.short:'');
+    const lead=d.id==='hall'?null:d.people[0],l1=lead?String(lead.name||''):'';
+    const pl=(n,w)=>n?n+' '+w+(n>1?'s':''):'',bits=[pl(d.software.length,'tool'),pl(d.facts.length,'fact')].filter(Boolean).join(', ');
+    g.select('text.d1').attr('font-size',12/K).attr('y',(fs*.75+8)/K).attr('dy','.35em').text(big&&tw(l1,12)<s*1.7?l1:'');
+    g.select('text.d2').attr('font-size',12/K).attr('y',(fs*.75+26)/K).attr('dy','.35em').attr('opacity',.85).text(big&&s>=110?bits:'');
+    const ofs=K<.5?11:13;g.select('text.out').attr('font-size',ofs/K).attr('y',d.r+(ofs+2)/K).text(!inside&&(s>=4||d.ring<2)?d.short:'');
+    g.select('circle.b').attr('stroke-width',(d.id===sel?3:1.5)/K)});
+  gR.selectAll('text.rimtxt').each(function(d){const fs=15/K,len=(d.a1-d.a0)*RIM,full=CL[d.c].n,short=CL[d.c].s;
+    d3.select(this).attr('font-size',fs).select('textPath').text(tw(full,fs)<len*.9?full:tw(short,fs)<len*.9?short:'')});
+  gR.selectAll('circle.ringl').attr('stroke-width',1.5/K).attr('stroke-dasharray',`${6/K} ${8/K}`);
+  gR.selectAll('circle.rim').attr('stroke-width',3/K)}
+function tipOn(ev,d){const t=$('#tip'),r=$('#stage').getBoundingClientRect();t.hidden=false;
+  t.innerHTML=`<b>${esc(d.name)}</b><br>${fmtB(d.bud)} budget, ${fmtH(d.hc)} staff`;
+  t.style.left=Math.min(ev.clientX-r.left+14,r.width-270)+'px';t.style.top=(ev.clientY-r.top+14)+'px'}
+
+function view(){const W=svgEl.clientWidth,H=svgEl.clientHeight,open=$('#panel').classList.contains('open');let vw=W,vh=H-($('#legend').offsetHeight+16);if(open){if(W>760)vw=W-400;else vh=H*.4}return{W,H,vw,vh}}
+const go=t=>svg.transition().duration(reduce?0:650).call(zoom.transform,t);
+function fit(){const{vw,vh}=view();const k=Math.min(vw,vh)/(2*(RIM+70));go(d3.zoomIdentity.translate(vw/2,vh/2).scale(k))}
+function focusNode(d){const{vw,vh}=view();const k=Math.max(.3,Math.min(2.2,Math.min(vw,vh)*.2/d.r));go(d3.zoomIdentity.translate(vw/2-d.x*k,vh/2-d.y*k).scale(k))}
+
+function refresh(anim){layout();drawFrame();drawNodes(anim);if(sel)renderPanel()}
+
+function select(id){sel=id;$('#panel').classList.add('open');renderPanel();styleNodes();onZoom();
+  const d=nodes.find(n=>n.id===id);if(d)focusNode(d);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);$('#res').hidden=true}
+function closePanel(){sel=null;$('#panel').classList.remove('open');styleNodes();onZoom();history.replaceState(null,'',location.pathname+location.search);fit()}
+
+const clDot=c=>`<i style="background:var(--c-${c})"></i>`;
+function itemHTML(s,it){return `<li class="it"><div><b>${esc(it[s.a])}</b>${it[s.b]?`<span class="sub">${esc(it[s.b])}</span>`:''}</div>
+  <div class="meta">${it.added?`<time>${esc(fmtD(it.added))}</time>`:''}${it.verified===false?'<span class="tag">unverified</span>':''}</div></li>`}
+function renderPanel(){const p=$('#pin'),a=nodes.find(n=>n.id===sel);if(!a){closePanel();return}
+  const dates=SECS.flatMap(s=>a[s.k].map(i=>i.added)).filter(Boolean).sort(),last=dates[dates.length-1];
+  const where=a.cl==='hall'?'The Mayor and City Hall staff':a.ring===1?'Reports directly to the Mayor':a.ring===3?'Separately elected, not under the Mayor':'Reports through a deputy mayor';
+  let h=`<div class="ph"><div style="flex:1"><span class="kick">${clDot(a.cl)}${esc(CL[a.cl].n)}</span><h2>${esc(a.name)}</h2></div><button class="x" data-act="close" aria-label="Close">×</button></div>
+  <p class="fine">${where}.${last?` Last entry ${esc(fmtD(last))}.`:''}</p>
+  <div class="stats"><div><b>${fmtB(a.bud)}</b><span>Operating budget</span></div><div><b>${fmtH(a.hc)}</b><span>Headcount</span></div></div>
+  <p class="fine">Rounded estimates of the FY2026 adopted budget. Confirm before relying on them.</p>`;
+  for(const s of SECS){const items=a[s.k];
+    h+=`<section><h3>${s.t} <small>${items.length||''}</small></h3>${items.length?`<ul class="its">${items.map(it=>itemHTML(s,it)).join('')}</ul>`:'<p class="empty">Nothing yet.</p>'}</section>`}
+  p.innerHTML=h}
+$('#pin').addEventListener('click',e=>{if(e.target.closest('[data-act=close]'))closePanel()});
+
+function setMetric(m){if(m===metric)return;metric=m;$('#mBud').setAttribute('aria-pressed',m==='budget');$('#mHc').setAttribute('aria-pressed',m!=='budget');refresh(true)}
+$('#mBud').onclick=()=>setMetric('budget');$('#mHc').onclick=()=>setMetric('hc');
+$('#zi').onclick=()=>svg.transition().duration(reduce?0:300).call(zoom.scaleBy,1.6);
+$('#zo').onclick=()=>svg.transition().duration(reduce?0:300).call(zoom.scaleBy,1/1.6);
+$('#zf').onclick=fit;
+
+function search(){const v=$('#q').value.trim().toLowerCase(),ul=$('#res');if(!v){hits=null;ul.hidden=true;styleNodes();return}
+  const r=[];for(const a of nodes){if((a.name+' '+a.short).toLowerCase().includes(v))r.push({id:a.id,t:a.name,k:'agency'});
+    for(const s of SECS)for(const it of a[s.k])if((String(it[s.a]||'')+' '+String(it[s.b]||'')).toLowerCase().includes(v))r.push({id:a.id,t:it[s.a],k:s.t.toLowerCase()+', '+a.short})}
+  hits=new Set(r.map(x=>x.id));styleNodes();
+  ul.innerHTML=r.length?r.slice(0,14).map(x=>`<li><button data-id="${esc(x.id)}"><span>${esc(x.t)}</span><small>${esc(x.k)}</small></button></li>`).join(''):'<li class="empty" style="padding:8px 10px">No matches</li>';ul.hidden=false}
+$('#q').addEventListener('input',search);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#res button');if(b)select(b.dataset.id)}if(e.key==='Escape'){$('#q').value='';search()}});
+$('#res').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)select(b.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&document.activeElement!==$('#q'))closePanel()});
+
+function legend(){$('#legend').innerHTML=Object.keys(CL).filter(c=>c!=='hall').map(c=>`<button class="chip" data-c="${c}" aria-pressed="${hl===c}">${clDot(c)}${esc(CL[c].n)}</button>`).join('')+
+  '<p class="note">Closer to the centre means closer to the Mayor. Bubble area shows size.</p>'}
+$('#legend').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;hl=hl===b.dataset.c?null:b.dataset.c;legend();styleNodes()});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==sel&&nodes.some(n=>n.id===h))select(h)});
+legend();
+
+fetch('data/agencies.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+  data=(j.agencies||[]).filter(a=>a&&a.id).map(clean);if(!data.some(a=>a.id==='hall'))data.unshift(clean({id:'hall',short:'City Hall',name:'Office of the Mayor',group:'hall'}));
+  $('#asof').textContent=j.updated?'Data as of '+fmtD(j.updated):'';refresh(false);
+  const named_ro=new ResizeObserver(()=>{if(!svgEl.clientWidth)return;if(!sel){const h=location.hash.slice(1);if(h&&nodes.some(n=>n.id===h))select(h);else fit()}});named_ro.observe(svgEl)})
+ .catch(()=>{$('#asof').textContent="Couldn't load data/agencies.json"});
+}
+</script></body></html>

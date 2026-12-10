@@ -1,0 +1,826 @@
+{
+  "_about": "Public NYC government map data. Edit this file to update the map. budget_millions and headcount are rounded FY2026 estimates. group is one of: hall, core, safety, hhs, econ, ops, edu, elect. Each entry has an 'added' date (YYYY-MM-DD) and 'verified' (false until checked).",
+  "updated": "2026-12-10",
+  "agencies": [
+    {
+      "id": "hall",
+      "short": "City Hall",
+      "name": "Office of the Mayor",
+      "group": "hall",
+      "budget_millions": 160,
+      "headcount": 1000,
+      "people": [
+        {
+          "name": "Zohran Mamdani",
+          "title": "Mayor",
+          "added": "2026-12-10",
+          "verified": false
+        },
+        {
+          "name": "Dean Fuleihan",
+          "title": "First Deputy Mayor",
+          "added": "2026-12-10",
+          "verified": false
+        },
+        {
+          "name": "Elle Bisgaard-Church",
+          "title": "Chief of Staff",
+          "added": "2026-12-10",
+          "verified": false
+        },
+        {
+          "name": "Julie Su",
+          "title": "Deputy Mayor for Economic Justice",
+          "added": "2026-12-10",
+          "verified": false
+        },
+        {
+          "name": "Leila Bozorg",
+          "title": "Deputy Mayor for Housing and Planning",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "omb",
+      "short": "OMB",
+      "name": "Office of Management and Budget",
+      "group": "core",
+      "budget_millions": 90,
+      "headcount": 450,
+      "people": [
+        {
+          "name": "Sherif Soliman",
+          "title": "Budget Director",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [
+        {
+          "name": "FMS",
+          "use": "Citywide Financial Management System (budget and accounting)",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "law",
+      "short": "Law",
+      "name": "Law Department",
+      "group": "core",
+      "budget_millions": 300,
+      "headcount": 1900,
+      "people": [
+        {
+          "name": "Steven Banks",
+          "title": "Corporation Counsel",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "oti",
+      "short": "OTI",
+      "name": "Office of Technology and Innovation",
+      "group": "core",
+      "budget_millions": 900,
+      "headcount": 1900,
+      "people": [],
+      "software": [
+        {
+          "name": "NYC311",
+          "use": "311 service request platform",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "facts": [
+        {
+          "text": "Formed in 2022 by merging DoITT, NYC Cyber Command and other tech offices",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "priorities": []
+    },
+    {
+      "id": "mocs",
+      "short": "MOCS",
+      "name": "Mayor's Office of Contract Services",
+      "group": "core",
+      "budget_millions": 50,
+      "headcount": 400,
+      "people": [],
+      "software": [
+        {
+          "name": "PASSPort",
+          "use": "Citywide procurement and vendor portal",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "facts": [
+        {
+          "text": "Runs the city's procurement rules and vendor registration",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "priorities": []
+    },
+    {
+      "id": "mo-ops",
+      "short": "Operations",
+      "name": "Mayor's Office of Operations",
+      "group": "core",
+      "budget_millions": 20,
+      "headcount": 120,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "nypd",
+      "short": "NYPD",
+      "name": "Police Department",
+      "group": "safety",
+      "budget_millions": 6100,
+      "headcount": 49000,
+      "people": [
+        {
+          "name": "Jessica Tisch",
+          "title": "Police Commissioner",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [
+        {
+          "name": "Domain Awareness System",
+          "use": "Camera, sensor and records integration",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "facts": [
+        {
+          "text": "Largest police department in the US",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "priorities": []
+    },
+    {
+      "id": "fdny",
+      "short": "FDNY",
+      "name": "Fire Department",
+      "group": "safety",
+      "budget_millions": 2600,
+      "headcount": 17300,
+      "people": [
+        {
+          "name": "Lillian Bonsignore",
+          "title": "Fire Commissioner",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [
+        {
+          "text": "Also runs the city's EMS ambulance service",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "priorities": []
+    },
+    {
+      "id": "doc",
+      "short": "DOC",
+      "name": "Department of Correction",
+      "group": "safety",
+      "budget_millions": 1400,
+      "headcount": 8700,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dop",
+      "short": "Probation",
+      "name": "Department of Probation",
+      "group": "safety",
+      "budget_millions": 130,
+      "headcount": 1100,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "nycem",
+      "short": "NYCEM",
+      "name": "Emergency Management",
+      "group": "safety",
+      "budget_millions": 100,
+      "headcount": 230,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "hra",
+      "short": "HRA",
+      "name": "Human Resources Administration",
+      "group": "hhs",
+      "budget_millions": 11500,
+      "headcount": 12000,
+      "people": [],
+      "software": [
+        {
+          "name": "ACCESS HRA",
+          "use": "Benefits application portal (SNAP, cash assistance)",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "facts": [
+        {
+          "text": "Part of the Department of Social Services, together with DHS",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "priorities": []
+    },
+    {
+      "id": "dhs",
+      "short": "DHS",
+      "name": "Department of Homeless Services",
+      "group": "hhs",
+      "budget_millions": 3900,
+      "headcount": 1900,
+      "people": [],
+      "software": [],
+      "facts": [
+        {
+          "text": "Part of the Department of Social Services, together with HRA",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "priorities": []
+    },
+    {
+      "id": "acs",
+      "short": "ACS",
+      "name": "Administration for Children's Services",
+      "group": "hhs",
+      "budget_millions": 2900,
+      "headcount": 7000,
+      "people": [],
+      "software": [
+        {
+          "name": "CONNECTIONS",
+          "use": "New York State child welfare case system",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dohmh",
+      "short": "DOHMH",
+      "name": "Health and Mental Hygiene",
+      "group": "hhs",
+      "budget_millions": 2200,
+      "headcount": 6500,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "aging",
+      "short": "Aging",
+      "name": "Department for the Aging",
+      "group": "hhs",
+      "budget_millions": 600,
+      "headcount": 400,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dycd",
+      "short": "DYCD",
+      "name": "Youth and Community Development",
+      "group": "hhs",
+      "budget_millions": 1400,
+      "headcount": 600,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "hpd",
+      "short": "HPD",
+      "name": "Housing Preservation and Development",
+      "group": "econ",
+      "budget_millions": 1700,
+      "headcount": 2700,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dcp",
+      "short": "DCP",
+      "name": "Department of City Planning",
+      "group": "econ",
+      "budget_millions": 50,
+      "headcount": 350,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dob",
+      "short": "DOB",
+      "name": "Department of Buildings",
+      "group": "econ",
+      "budget_millions": 270,
+      "headcount": 1800,
+      "people": [],
+      "software": [
+        {
+          "name": "DOB NOW",
+          "use": "Permits, filings and inspections portal",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "sbs",
+      "short": "SBS",
+      "name": "Small Business Services",
+      "group": "econ",
+      "budget_millions": 300,
+      "headcount": 300,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dcwp",
+      "short": "DCWP",
+      "name": "Consumer and Worker Protection",
+      "group": "econ",
+      "budget_millions": 50,
+      "headcount": 450,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dsny",
+      "short": "DSNY",
+      "name": "Department of Sanitation",
+      "group": "ops",
+      "budget_millions": 2000,
+      "headcount": 10000,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dot",
+      "short": "DOT",
+      "name": "Department of Transportation",
+      "group": "ops",
+      "budget_millions": 1600,
+      "headcount": 5800,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dep",
+      "short": "DEP",
+      "name": "Environmental Protection",
+      "group": "ops",
+      "budget_millions": 1700,
+      "headcount": 6100,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dcas",
+      "short": "DCAS",
+      "name": "Citywide Administrative Services",
+      "group": "ops",
+      "budget_millions": 1600,
+      "headcount": 2300,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "parks",
+      "short": "Parks",
+      "name": "Parks and Recreation",
+      "group": "ops",
+      "budget_millions": 650,
+      "headcount": 4500,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "ddc",
+      "short": "DDC",
+      "name": "Design and Construction",
+      "group": "ops",
+      "budget_millions": 200,
+      "headcount": 1400,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "dof",
+      "short": "DOF",
+      "name": "Department of Finance",
+      "group": "ops",
+      "budget_millions": 350,
+      "headcount": 2000,
+      "people": [],
+      "software": [
+        {
+          "name": "CityPay",
+          "use": "Online payments for taxes, tickets and fees",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "tlc",
+      "short": "TLC",
+      "name": "Taxi and Limousine Commission",
+      "group": "ops",
+      "budget_millions": 60,
+      "headcount": 600,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "doe",
+      "short": "DOE",
+      "name": "Public Schools (DOE)",
+      "group": "edu",
+      "budget_millions": 34000,
+      "headcount": 134000,
+      "people": [
+        {
+          "name": "Kamar Samuels",
+          "title": "Schools Chancellor",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ATS (Automate the Schools)",
+          "use": "Legacy student records system",
+          "added": "2026-12-10",
+          "verified": false
+        },
+        {
+          "name": "NYC Schools Account",
+          "use": "Family-facing portal",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "facts": [
+        {
+          "text": "Largest school district in the US, roughly 900,000 students in about 1,800 schools",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "priorities": []
+    },
+    {
+      "id": "dcla",
+      "short": "DCLA",
+      "name": "Cultural Affairs",
+      "group": "edu",
+      "budget_millions": 250,
+      "headcount": 70,
+      "people": [],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "council",
+      "short": "Council",
+      "name": "City Council",
+      "group": "elect",
+      "budget_millions": 90,
+      "headcount": 1000,
+      "people": [
+        {
+          "name": "Julie Menin",
+          "title": "Speaker",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [
+        {
+          "text": "51 members; approves the budget and land use decisions",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "priorities": []
+    },
+    {
+      "id": "comp",
+      "short": "Comptroller",
+      "name": "Comptroller's Office",
+      "group": "elect",
+      "budget_millions": 130,
+      "headcount": 800,
+      "people": [
+        {
+          "name": "Mark Levine",
+          "title": "Comptroller",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [
+        {
+          "text": "Registers city contracts and audits agencies",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "priorities": []
+    },
+    {
+      "id": "pa",
+      "short": "Public Advocate",
+      "name": "Public Advocate",
+      "group": "elect",
+      "budget_millions": 6,
+      "headcount": 50,
+      "people": [
+        {
+          "name": "Jumaane Williams",
+          "title": "Public Advocate",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "bp-mn",
+      "short": "BP Manhattan",
+      "name": "Manhattan Borough President",
+      "group": "elect",
+      "budget_millions": 8,
+      "headcount": 60,
+      "people": [
+        {
+          "name": "Brad Hoylman-Sigal",
+          "title": "Borough President",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "bp-bx",
+      "short": "BP Bronx",
+      "name": "Bronx Borough President",
+      "group": "elect",
+      "budget_millions": 8,
+      "headcount": 60,
+      "people": [
+        {
+          "name": "Vanessa Gibson",
+          "title": "Borough President",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "bp-bk",
+      "short": "BP Brooklyn",
+      "name": "Brooklyn Borough President",
+      "group": "elect",
+      "budget_millions": 8,
+      "headcount": 60,
+      "people": [
+        {
+          "name": "Antonio Reynoso",
+          "title": "Borough President",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "bp-qn",
+      "short": "BP Queens",
+      "name": "Queens Borough President",
+      "group": "elect",
+      "budget_millions": 8,
+      "headcount": 60,
+      "people": [
+        {
+          "name": "Donovan Richards",
+          "title": "Borough President",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "bp-si",
+      "short": "BP Staten Is.",
+      "name": "Staten Island Borough President",
+      "group": "elect",
+      "budget_millions": 8,
+      "headcount": 60,
+      "people": [
+        {
+          "name": "Vito Fossella",
+          "title": "Borough President",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "da-mn",
+      "short": "DA Manhattan",
+      "name": "Manhattan District Attorney",
+      "group": "elect",
+      "budget_millions": 150,
+      "headcount": 1600,
+      "people": [
+        {
+          "name": "Alvin Bragg",
+          "title": "District Attorney",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "da-bx",
+      "short": "DA Bronx",
+      "name": "Bronx District Attorney",
+      "group": "elect",
+      "budget_millions": 120,
+      "headcount": 1100,
+      "people": [
+        {
+          "name": "Darcel Clark",
+          "title": "District Attorney",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "da-bk",
+      "short": "DA Brooklyn",
+      "name": "Brooklyn District Attorney",
+      "group": "elect",
+      "budget_millions": 140,
+      "headcount": 1300,
+      "people": [
+        {
+          "name": "Eric Gonzalez",
+          "title": "District Attorney",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "da-qn",
+      "short": "DA Queens",
+      "name": "Queens District Attorney",
+      "group": "elect",
+      "budget_millions": 90,
+      "headcount": 900,
+      "people": [
+        {
+          "name": "Melinda Katz",
+          "title": "District Attorney",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    },
+    {
+      "id": "da-si",
+      "short": "DA Staten Is.",
+      "name": "Staten Island District Attorney",
+      "group": "elect",
+      "budget_millions": 30,
+      "headcount": 250,
+      "people": [
+        {
+          "name": "Michael McMahon",
+          "title": "District Attorney",
+          "added": "2026-12-10",
+          "verified": false
+        }
+      ],
+      "software": [],
+      "facts": [],
+      "priorities": []
+    }
+  ]
+}
