@@ -63,6 +63,7 @@ text.out{fill:var(--ink);font-weight:600;text-anchor:middle;pointer-events:none;
 .stats b{display:block;font:800 24px/1.1 "Libre Franklin",sans-serif;white-space:nowrap}
 .stats span{font-size:13px;color:var(--mute)}
 .fine{font-size:13px;color:var(--mute);margin:4px 0 0}
+.fine a{color:var(--blue)}
 section{margin-top:20px}
 section h3{display:flex;align-items:baseline;gap:8px;font-size:16px;margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
 section h3 small{font-weight:500;color:var(--mute);font-size:13px}
@@ -104,12 +105,14 @@ const CL={hall:{n:'City Hall',s:'City Hall',ring:0},core:{n:"Mayor's office",s:"
 const RING=[0,250,570,905],RIM=1010;
 // Each section: data key, heading, field shown bold, field shown below it
 const SECS=[{k:'people',t:'Key people',a:'name',b:'title'},{k:'software',t:'Software they use',a:'name',b:'use'},{k:'facts',t:'Facts',a:'text',b:'source'},{k:'priorities',t:'What they care about',a:'text',b:'context'}];
-let data=[],metric='budget',sel=null,hl=null,hits=null,K=1,nodes=[];
+let data=[],BUD=null,metric='budget',sel=null,hl=null,hits=null,K=1,nodes=[];
 const pos={},SECT=[];
 
 function clean(a){const g=CL[a.group]&&(a.group==='hall')===(a.id==='hall')?a.group:'ops';
   const list=k=>Array.isArray(a[k])?a[k].filter(x=>x&&typeof x==='object'):[];
-  return{id:String(a.id),short:String(a.short||a.id),name:String(a.name||a.short||a.id),cl:g,bud:+a.budget_millions,hc:+a.headcount,people:list('people'),software:list('software'),facts:list('facts'),priorities:list('priorities')}}
+  const codes=Array.isArray(a.budget_agency)?a.budget_agency.map(String).filter(c=>BUD&&BUD.agencies[c]):[];
+  const bud=codes.length?codes.reduce((t,c)=>t+(+BUD.agencies[c].adopted||0),0)/1e6:NaN;
+  return{id:String(a.id),short:String(a.short||a.id),name:String(a.name||a.short||a.id),cl:g,bud,codes,bnote:String(a.budget_note||''),hc:+a.headcount,people:list('people'),software:list('software'),facts:list('facts'),priorities:list('priorities')}}
 
 function layout(){const list=data.map(a=>({...a})),key=metric==='budget'?'bud':'hc';
   const mx=Math.max(1,...list.filter(a=>a.cl!=='hall').map(a=>a[key]||0)),k=140/Math.sqrt(mx);
@@ -172,7 +175,7 @@ function onZoom(){
   gR.selectAll('circle.ringl').attr('stroke-width',1.5/K).attr('stroke-dasharray',`${6/K} ${8/K}`);
   gR.selectAll('circle.rim').attr('stroke-width',3/K)}
 function tipOn(ev,d){const t=$('#tip'),r=$('#stage').getBoundingClientRect();t.hidden=false;
-  t.innerHTML=`<b>${esc(d.name)}</b><br>${fmtB(d.bud)} budget, ${fmtH(d.hc)} staff`;
+  t.innerHTML=`<b>${esc(d.name)}</b><br>${isFinite(d.bud)?fmtB(d.bud)+' budget':'Budget in Mayoralty'}, ${fmtH(d.hc)} staff`;
   t.style.left=Math.min(ev.clientX-r.left+14,r.width-270)+'px';t.style.top=(ev.clientY-r.top+14)+'px'}
 
 function view(){const W=svgEl.clientWidth,H=svgEl.clientHeight,open=$('#panel').classList.contains('open');let vw=W,vh=H-($('#legend').offsetHeight+16);if(open){if(W>760)vw=W-400;else vh=H*.4}return{W,H,vw,vh}}
@@ -194,14 +197,14 @@ function renderPanel(){const p=$('#pin'),a=nodes.find(n=>n.id===sel);if(!a){clos
   const where=a.cl==='hall'?'The Mayor and City Hall staff':a.ring===1?'Reports directly to the Mayor':a.ring===3?'Separately elected, not under the Mayor':'Reports through a deputy mayor';
   let h=`<div class="ph"><div style="flex:1"><span class="kick">${clDot(a.cl)}${esc(CL[a.cl].n)}</span><h2>${esc(a.name)}</h2></div><button class="x" data-act="close" aria-label="Close">×</button></div>
   <p class="fine">${where}.${last?` Last entry ${esc(fmtD(last))}.`:''}</p>
-  <div class="stats"><div><b>${fmtB(a.bud)}</b><span>Operating budget</span></div><div><b>${fmtH(a.hc)}</b><span>Headcount</span></div></div>
-  <p class="fine">Rounded estimates of the FY2026 adopted budget. Confirm before relying on them.</p>`;
+  <div class="stats"><div><b>${isFinite(a.bud)?fmtB(a.bud):'In Mayoralty'}</b><span>FY${esc(BUD?BUD.fiscal_year:'')} adopted budget</span></div><div><b>${fmtH(a.hc)}</b><span>Headcount (estimate)</span></div></div>
+  <p class="fine">${a.codes.length?`Budget: ${esc(a.codes.map(c=>BUD.agencies[c].name+' ('+c+')').join(', '))} in <a href="${esc(BUD.url)}">NYC Open Data</a>, published ${esc(fmtD(BUD.publication_date))}.`:esc(a.bnote||'No budget line in NYC Open Data.')} Headcount is a rounded estimate.</p>`;
   for(const s of SECS){const items=a[s.k];
     h+=`<section><h3>${s.t} <small>${items.length||''}</small></h3>${items.length?`<ul class="its">${items.map(it=>itemHTML(s,it)).join('')}</ul>`:'<p class="empty">Nothing yet.</p>'}</section>`}
   p.innerHTML=h}
 $('#pin').addEventListener('click',e=>{if(e.target.closest('[data-act=close]'))closePanel()});
 
-function setMetric(m){if(m===metric)return;metric=m;$('#mBud').setAttribute('aria-pressed',m==='budget');$('#mHc').setAttribute('aria-pressed',m!=='budget');refresh(true)}
+function setMetric(m){if(m===metric)return;metric=m;$('#mBud').setAttribute('aria-pressed',m==='budget');$('#mHc').setAttribute('aria-pressed',m!=='budget');legend();refresh(true)}
 $('#mBud').onclick=()=>setMetric('budget');$('#mHc').onclick=()=>setMetric('hc');
 $('#zi').onclick=()=>svg.transition().duration(reduce?0:300).call(zoom.scaleBy,1.6);
 $('#zo').onclick=()=>svg.transition().duration(reduce?0:300).call(zoom.scaleBy,1/1.6);
@@ -218,15 +221,16 @@ $('#res').addEventListener('click',e=>{const b=e.target.closest('button[data-id]
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&document.activeElement!==$('#q'))closePanel()});
 
 function legend(){$('#legend').innerHTML=Object.keys(CL).filter(c=>c!=='hall').map(c=>`<button class="chip" data-c="${c}" aria-pressed="${hl===c}">${clDot(c)}${esc(CL[c].n)}</button>`).join('')+
-  '<p class="note">Closer to the centre means closer to the Mayor. Bubble area shows size.</p>'}
+  `<p class="note">Closer to the centre means closer to the Mayor. Bubble area shows ${metric==='budget'?'the adopted budget from NYC Open Data':'estimated headcount'}.</p>`}
 $('#legend').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;hl=hl===b.dataset.c?null:b.dataset.c;legend();styleNodes()});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==sel&&nodes.some(n=>n.id===h))select(h)});
 legend();
 
-fetch('data/agencies.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
+Promise.all([get('data/agencies.json'),get('data/budget.json')]).then(([j,b])=>{BUD=b&&b.agencies?b:null;
   data=(j.agencies||[]).filter(a=>a&&a.id).map(clean);if(!data.some(a=>a.id==='hall'))data.unshift(clean({id:'hall',short:'City Hall',name:'Office of the Mayor',group:'hall'}));
-  $('#asof').textContent=j.updated?'Data as of '+fmtD(j.updated):'';refresh(false);
+  $('#asof').textContent=BUD?`FY${BUD.fiscal_year} adopted budget, NYC Open Data`:'';refresh(false);
   const named_ro=new ResizeObserver(()=>{if(!svgEl.clientWidth)return;if(!sel){const h=location.hash.slice(1);if(h&&nodes.some(n=>n.id===h))select(h);else fit()}});named_ro.observe(svgEl)})
- .catch(()=>{$('#asof').textContent="Couldn't load data/agencies.json"});
+ .catch(e=>{$('#asof').textContent="Couldn't load "+(e.message||'data')});
 }
 </script></body></html>

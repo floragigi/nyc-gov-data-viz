@@ -1,0 +1,30 @@
+name: Update budget from NYC Open Data
+
+on:
+  schedule:
+    - cron: "17 14 3 * *"   # 14:17 UTC on the 3rd of each month
+  workflow_dispatch:         # lets you run it from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/update_budget.py
+      - name: Commit if the budget changed
+        run: |
+          if git diff --quiet -- data/budget.json; then
+            echo "Budget unchanged"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+            git add data/budget.json
+            git commit -m "Update budget from NYC Open Data"
+            git push
+          fi

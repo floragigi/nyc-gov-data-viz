@@ -1,0 +1,576 @@
+{
+  "source": "NYC Open Data, Expense Budget (Office of Management and Budget)",
+  "dataset": "mwzb-yiwb",
+  "url": "https://data.cityofnewyork.us/d/mwzb-yiwb",
+  "measure": "adopted_budget_amount, summed by agency",
+  "fiscal_year": 2027,
+  "publication_date": "2026-06-30",
+  "fetched": "2026-12-11",
+  "total": 117791473676,
+  "agencies": {
+    "002": {
+      "name": "MAYORALTY",
+      "adopted": 196146351
+    },
+    "003": {
+      "name": "BOARD OF ELECTIONS",
+      "adopted": 146875148
+    },
+    "004": {
+      "name": "CAMPAIGN FINANCE BOARD",
+      "adopted": 109481237
+    },
+    "008": {
+      "name": "OFFICE OF THE ACTUARY",
+      "adopted": 7614099
+    },
+    "010": {
+      "name": "BOROUGH PRESIDENT - MANHATTAN",
+      "adopted": 6017382
+    },
+    "011": {
+      "name": "BOROUGH PRESIDENT BRONX",
+      "adopted": 7034979
+    },
+    "012": {
+      "name": "BOROUGH PRESIDENT - BROOKLYN",
+      "adopted": 7735303
+    },
+    "013": {
+      "name": "BOROUGH PRESIDENT - QUEENS",
+      "adopted": 6778610
+    },
+    "014": {
+      "name": "BOROUGH PRESIDENT STATEN ISLAND",
+      "adopted": 5206209
+    },
+    "015": {
+      "name": "OFFICE OF THE COMPTROLLER",
+      "adopted": 127028130
+    },
+    "017": {
+      "name": "DEPARTMENT OF EMERGENCY MANAGEMENT",
+      "adopted": 80773863
+    },
+    "021": {
+      "name": "OFFICE OF ADMINISTRATIVE TAX APPEALS",
+      "adopted": 6092131
+    },
+    "025": {
+      "name": "LAW DEPARTMENT",
+      "adopted": 276814297
+    },
+    "030": {
+      "name": "DEPARTMENT OF CITY PLANNING",
+      "adopted": 56788947
+    },
+    "032": {
+      "name": "DEPARTMENT OF INVESTIGATION",
+      "adopted": 55874468
+    },
+    "035": {
+      "name": "NEW YORK RESEARCH LIBRARIES",
+      "adopted": 37866916
+    },
+    "037": {
+      "name": "NEW YORK PUBLIC LIBRARY",
+      "adopted": 190598450
+    },
+    "038": {
+      "name": "BROOKLYN PUBLIC LIBRARY",
+      "adopted": 144774313
+    },
+    "039": {
+      "name": "QUEENS BOROUGH PUBLIC LIBRARY",
+      "adopted": 149900210
+    },
+    "040": {
+      "name": "DEPARTMENT OF EDUCATION",
+      "adopted": 34996591607
+    },
+    "042": {
+      "name": "CITY UNIVERSITY OF NEW YORK",
+      "adopted": 1554336905
+    },
+    "054": {
+      "name": "CIVILIAN COMPLAINT REVIEW BOARD",
+      "adopted": 29167829
+    },
+    "056": {
+      "name": "POLICE DEPARTMENT",
+      "adopted": 6276535865
+    },
+    "057": {
+      "name": "FIRE DEPARTMENT",
+      "adopted": 2621215957
+    },
+    "058": {
+      "name": "OFFICE OF COMMUNITY SAFETY",
+      "adopted": 0
+    },
+    "063": {
+      "name": "DEPARTMENT OF VETERANS' SERVICES",
+      "adopted": 7634186
+    },
+    "068": {
+      "name": "ADMIN FOR CHILDREN'S SERVICES",
+      "adopted": 3141750019
+    },
+    "069": {
+      "name": "DEPARTMENT OF SOCIAL SERVICES",
+      "adopted": 11974308439
+    },
+    "071": {
+      "name": "DEPARTMENT OF HOMELESS SERVICES",
+      "adopted": 3554426684
+    },
+    "072": {
+      "name": "DEPARTMENT OF CORRECTION",
+      "adopted": 1212565375
+    },
+    "073": {
+      "name": "BOARD OF CORRECTION",
+      "adopted": 4086397
+    },
+    "095": {
+      "name": "PENSION CONTRIBUTIONS",
+      "adopted": 10478679824
+    },
+    "098": {
+      "name": "MISCELLANEOUS",
+      "adopted": 15528804614
+    },
+    "099": {
+      "name": "DEBT SERVICE",
+      "adopted": 4874454475
+    },
+    "101": {
+      "name": "PUBLIC ADVOCATE",
+      "adopted": 5542658
+    },
+    "102": {
+      "name": "CITY COUNCIL",
+      "adopted": 115049827
+    },
+    "103": {
+      "name": "CITY CLERK",
+      "adopted": 8924713
+    },
+    "125": {
+      "name": "DEPARTMENT FOR THE AGING",
+      "adopted": 605474705
+    },
+    "126": {
+      "name": "DEPARTMENT OF CULTURAL AFFAIRS",
+      "adopted": 299657922
+    },
+    "127": {
+      "name": "FINANCIAL INFORMATION SERVICE AGENCY",
+      "adopted": 122930913
+    },
+    "128": {
+      "name": "OFFICE OF CRIMINAL JUSTICE",
+      "adopted": 868317728
+    },
+    "131": {
+      "name": "OFFICE OF PAYROLL ADMINISTRATION",
+      "adopted": 17573369
+    },
+    "132": {
+      "name": "INDEPENDENT BUDGET OFFICE",
+      "adopted": 8343403
+    },
+    "133": {
+      "name": "EQUAL EMPLOYMENT PRACTICES COMMISSION",
+      "adopted": 1606048
+    },
+    "134": {
+      "name": "CIVIL SERVICE COMMISSION",
+      "adopted": 1217197
+    },
+    "136": {
+      "name": "LANDMARKS PRESERVATION COMM.",
+      "adopted": 8144365
+    },
+    "156": {
+      "name": "NYC TAXI AND LIMOUSINE COMM",
+      "adopted": 58133858
+    },
+    "213": {
+      "name": "OFFICE OF RACIAL EQUITY",
+      "adopted": 7277388
+    },
+    "215": {
+      "name": "COMMISSION ON RACIAL EQUITY",
+      "adopted": 4827741
+    },
+    "226": {
+      "name": "COMMISSION ON HUMAN RIGHTS",
+      "adopted": 15355660
+    },
+    "260": {
+      "name": "DEPARTMENT OF YOUTH & COMMUNITY DEV",
+      "adopted": 1514141442
+    },
+    "312": {
+      "name": "CONFLICTS OF INTEREST BOARD",
+      "adopted": 2860750
+    },
+    "313": {
+      "name": "OFFICE OF COLLECTIVE BARGAINING",
+      "adopted": 2825195
+    },
+    "341": {
+      "name": "MANHATTAN COMMUNITY BOARD #1",
+      "adopted": 302305
+    },
+    "342": {
+      "name": "MANHATTAN COMMUNITY BOARD #2",
+      "adopted": 391085
+    },
+    "343": {
+      "name": "MANHATTAN COMMUNITY BOARD #3",
+      "adopted": 451596
+    },
+    "344": {
+      "name": "MANHATTAN COMMUNITY BOARD #4",
+      "adopted": 449041
+    },
+    "345": {
+      "name": "MANHATTAN COMMUNITY BOARD #5",
+      "adopted": 421019
+    },
+    "346": {
+      "name": "MANHATTAN COMMUNITY BOARD #6",
+      "adopted": 481762
+    },
+    "347": {
+      "name": "MANHATTAN COMMUNITY BOARD #7",
+      "adopted": 476493
+    },
+    "348": {
+      "name": "MANHATTAN COMMUNITY BOARD #8",
+      "adopted": 473952
+    },
+    "349": {
+      "name": "MANHATTAN COMMUNITY BOARD #9",
+      "adopted": 431952
+    },
+    "350": {
+      "name": "MANHATTAN COMMUNITY BOARD #10",
+      "adopted": 514822
+    },
+    "351": {
+      "name": "MANHATTAN COMMUNITY BOARD #11",
+      "adopted": 410575
+    },
+    "352": {
+      "name": "MANHATTAN COMMUNITY BOARD #12",
+      "adopted": 450041
+    },
+    "381": {
+      "name": "BRONX COMMUNITY BOARD #1",
+      "adopted": 366943
+    },
+    "382": {
+      "name": "BRONX COMMUNITY BOARD #2",
+      "adopted": 399815
+    },
+    "383": {
+      "name": "BRONX COMMUNITY BOARD #3",
+      "adopted": 340425
+    },
+    "384": {
+      "name": "BRONX COMMUNITY BOARD #4",
+      "adopted": 313241
+    },
+    "385": {
+      "name": "BRONX COMMUNITY BOARD #5",
+      "adopted": 282857
+    },
+    "386": {
+      "name": "BRONX COMMUNITY BOARD #6",
+      "adopted": 297220
+    },
+    "387": {
+      "name": "BRONX COMMUNITY BOARD #7",
+      "adopted": 398834
+    },
+    "388": {
+      "name": "BRONX COMMUNITY BOARD #8",
+      "adopted": 365715
+    },
+    "389": {
+      "name": "BRONX COMMUNITY BOARD #9",
+      "adopted": 453870
+    },
+    "390": {
+      "name": "BRONX COMMUNITY BOARD #10",
+      "adopted": 383130
+    },
+    "391": {
+      "name": "BRONX COMMUNITY BOARD #11",
+      "adopted": 372726
+    },
+    "392": {
+      "name": "BRONX COMMUNITY BOARD #12",
+      "adopted": 296002
+    },
+    "431": {
+      "name": "QUEENS COMMUNITY BOARD #1",
+      "adopted": 341878
+    },
+    "432": {
+      "name": "QUEENS COMMUNITY BOARD #2",
+      "adopted": 416566
+    },
+    "433": {
+      "name": "QUEENS COMMUNITY BOARD #3",
+      "adopted": 401524
+    },
+    "434": {
+      "name": "QUEENS COMMUNITY BOARD #4",
+      "adopted": 361481
+    },
+    "435": {
+      "name": "QUEENS COMMUNITY BOARD #5",
+      "adopted": 353468
+    },
+    "436": {
+      "name": "QUEENS COMMUNITY BOARD #6",
+      "adopted": 385645
+    },
+    "437": {
+      "name": "QUEENS COMMUNITY BOARD #7",
+      "adopted": 394912
+    },
+    "438": {
+      "name": "QUEENS COMMUNITY BOARD #8",
+      "adopted": 407127
+    },
+    "439": {
+      "name": "QUEENS COMMUNITY BOARD #9",
+      "adopted": 292231
+    },
+    "440": {
+      "name": "QUEENS COMMUNITY BOARD #10",
+      "adopted": 340680
+    },
+    "441": {
+      "name": "QUEENS COMMUNITY BOARD #11",
+      "adopted": 377984
+    },
+    "442": {
+      "name": "QUEENS COMMUNITY BOARD #12",
+      "adopted": 371442
+    },
+    "443": {
+      "name": "QUEENS COMMUNITY BOARD #13",
+      "adopted": 358205
+    },
+    "444": {
+      "name": "QUEENS COMMUNITY BOARD #14",
+      "adopted": 305806
+    },
+    "471": {
+      "name": "BROOKLYN COMMUNITY BOARD #1",
+      "adopted": 393231
+    },
+    "472": {
+      "name": "BROOKLYN COMMUNITY BOARD #2",
+      "adopted": 365767
+    },
+    "473": {
+      "name": "BROOKLYN COMMUNITY BOARD #3",
+      "adopted": 320444
+    },
+    "474": {
+      "name": "BROOKLYN COMMUNITY BOARD #4",
+      "adopted": 345739
+    },
+    "475": {
+      "name": "BROOKLYN COMMUNITY BOARD #5",
+      "adopted": 292874
+    },
+    "476": {
+      "name": "BROOKLYN COMMUNITY BOARD #6",
+      "adopted": 399467
+    },
+    "477": {
+      "name": "BROOKLYN COMMUNITY BOARD #7",
+      "adopted": 301427
+    },
+    "478": {
+      "name": "BROOKLYN COMMUNITY BOARD #8",
+      "adopted": 380585
+    },
+    "479": {
+      "name": "BROOKLYN COMMUNITY BOARD #9",
+      "adopted": 421418
+    },
+    "480": {
+      "name": "BROOKLYN COMMUNITY BOARD #10",
+      "adopted": 392890
+    },
+    "481": {
+      "name": "BROOKLYN COMMUNITY BOARD #11",
+      "adopted": 383858
+    },
+    "482": {
+      "name": "BROOKLYN COMMUNITY BOARD #12",
+      "adopted": 383723
+    },
+    "483": {
+      "name": "BROOKLYN COMMUNITY BOARD #13",
+      "adopted": 414056
+    },
+    "484": {
+      "name": "BROOKLYN COMMUNITY BOARD #14",
+      "adopted": 425845
+    },
+    "485": {
+      "name": "BROOKLYN COMMUNITY BOARD #15",
+      "adopted": 280971
+    },
+    "486": {
+      "name": "BROOKLYN COMMUNITY BOARD #16",
+      "adopted": 313065
+    },
+    "487": {
+      "name": "BROOKLYN COMMUNITY BOARD #17",
+      "adopted": 403279
+    },
+    "488": {
+      "name": "BROOKLYN COMMUNITY BOARD #18",
+      "adopted": 292201
+    },
+    "491": {
+      "name": "STATEN ISLAND COMMUNITY BOARD #1",
+      "adopted": 369744
+    },
+    "492": {
+      "name": "STATEN ISLAND COMMUNITY BOARD #2",
+      "adopted": 325687
+    },
+    "493": {
+      "name": "STATEN ISLAND COMMUNITY BOARD #3",
+      "adopted": 432660
+    },
+    "781": {
+      "name": "DEPARTMENT OF PROBATION",
+      "adopted": 115658490
+    },
+    "801": {
+      "name": "DEPARTMENT OF SMALL BUSINESS SERVICES",
+      "adopted": 279711843
+    },
+    "806": {
+      "name": "HOUSING PRESERVATION AND DEVELOPMENT",
+      "adopted": 1611120690
+    },
+    "810": {
+      "name": "DEPARTMENT OF BUILDINGS",
+      "adopted": 230868731
+    },
+    "816": {
+      "name": "DEPARTMENT OF HEALTH AND MENTAL HYGIENE",
+      "adopted": 2440587524
+    },
+    "819": {
+      "name": "HEALTH AND HOSPITALS CORP",
+      "adopted": 1672894540
+    },
+    "820": {
+      "name": "OFFICE OF ADMIN TRIALS & HEARINGS",
+      "adopted": 80902546
+    },
+    "826": {
+      "name": "DEPARTMENT OF ENVIRONMENTAL PROTECT.",
+      "adopted": 1751638987
+    },
+    "827": {
+      "name": "DEPARTMENT OF SANITATION",
+      "adopted": 1987963656
+    },
+    "829": {
+      "name": "BUSINESS INTEGRITY COMMISSION",
+      "adopted": 8724918
+    },
+    "836": {
+      "name": "DEPARTMENT OF FINANCE",
+      "adopted": 371193171
+    },
+    "841": {
+      "name": "DEPARTMENT OF TRANSPORTATION",
+      "adopted": 1503042033
+    },
+    "846": {
+      "name": "DEPARTMENT OF PARKS AND RECREATION",
+      "adopted": 687637766
+    },
+    "850": {
+      "name": "DEPARTMENT OF DESIGN & CONSTRUCTION",
+      "adopted": 164489559
+    },
+    "856": {
+      "name": "DEPARTMENT OF CITYWIDE ADMIN SERVICE",
+      "adopted": 1774665175
+    },
+    "858": {
+      "name": "DEPARTMENT OF INFO TECH & TELECOMM",
+      "adopted": 817833296
+    },
+    "860": {
+      "name": "DEPARTMENT OF RECORDS & INFORMATION SVS",
+      "adopted": 15233377
+    },
+    "866": {
+      "name": "DEPT OF CONSUMER & WORKER PROTECTION",
+      "adopted": 75070618
+    },
+    "901": {
+      "name": "DISTRICT ATTORNEY NEW YORK COUNTY",
+      "adopted": 180030822
+    },
+    "902": {
+      "name": "DISTRICT ATTORNEY BRONX COUNTY",
+      "adopted": 128320716
+    },
+    "903": {
+      "name": "DISTRICT ATTORNEY KINGS COUNTY",
+      "adopted": 157898433
+    },
+    "904": {
+      "name": "DISTRICT ATTORNEY QUEENS COUNTY",
+      "adopted": 108133079
+    },
+    "905": {
+      "name": "DISTRICT ATTORNEY RICHMOND COUNTY",
+      "adopted": 27013456
+    },
+    "906": {
+      "name": "OFFICE OF PROSECUTION SPEC NARCO",
+      "adopted": 31694549
+    },
+    "941": {
+      "name": "PUBLIC ADMINISTRATOR-NEW YORK COUNTY",
+      "adopted": 1320021
+    },
+    "942": {
+      "name": "PUBLIC ADMINISTRATOR-BRONX COUNTY",
+      "adopted": 883662
+    },
+    "943": {
+      "name": "PUBLIC ADMINISTRATOR-KINGS COUNTY",
+      "adopted": 1136406
+    },
+    "944": {
+      "name": "PUBLIC ADMINISTRATOR- QUEENS COUNTY",
+      "adopted": 694608
+    },
+    "945": {
+      "name": "PUBLIC ADMINISTRATOR-RICHMOND COUNTY",
+      "adopted": 673602
+    }
+  }
+}

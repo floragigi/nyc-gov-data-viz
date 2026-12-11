@@ -1,5 +1,5 @@
 {
-  "_about": "Public NYC government map data. Edit this file to update the map. budget_millions and headcount are rounded FY2026 estimates. group is one of: hall, core, safety, hhs, econ, ops, edu, elect. Each entry has an 'added' date (YYYY-MM-DD) and 'verified' (false until checked).",
+  "_about": "Public NYC government map data. Edit this file to update the map. Budgets come from data/budget.json (NYC Open Data, refreshed by scripts/update_budget.py); budget_agency lists the Open Data agency_number(s) whose adopted budget is summed for each bubble. headcount is a rounded estimate. group is one of: hall, core, safety, hhs, econ, ops, edu, elect. Each entry has an 'added' date (YYYY-MM-DD) and 'verified' (false until checked).",
   "updated": "2026-12-10",
   "agencies": [
     {
@@ -7,7 +7,9 @@
       "short": "City Hall",
       "name": "Office of the Mayor",
       "group": "hall",
-      "budget_millions": 160,
+      "budget_agency": [
+        "002"
+      ],
       "headcount": 1000,
       "people": [
         {
@@ -50,7 +52,8 @@
       "short": "OMB",
       "name": "Office of Management and Budget",
       "group": "core",
-      "budget_millions": 90,
+      "budget_agency": [],
+      "budget_note": "Included in the Mayoralty's budget; Open Data does not report it separately",
       "headcount": 450,
       "people": [
         {
@@ -76,7 +79,9 @@
       "short": "Law",
       "name": "Law Department",
       "group": "core",
-      "budget_millions": 300,
+      "budget_agency": [
+        "025"
+      ],
       "headcount": 1900,
       "people": [
         {
@@ -95,7 +100,9 @@
       "short": "OTI",
       "name": "Office of Technology and Innovation",
       "group": "core",
-      "budget_millions": 900,
+      "budget_agency": [
+        "858"
+      ],
       "headcount": 1900,
       "people": [],
       "software": [
@@ -120,7 +127,8 @@
       "short": "MOCS",
       "name": "Mayor's Office of Contract Services",
       "group": "core",
-      "budget_millions": 50,
+      "budget_agency": [],
+      "budget_note": "Included in the Mayoralty's budget; Open Data does not report it separately",
       "headcount": 400,
       "people": [],
       "software": [
@@ -145,7 +153,8 @@
       "short": "Operations",
       "name": "Mayor's Office of Operations",
       "group": "core",
-      "budget_millions": 20,
+      "budget_agency": [],
+      "budget_note": "Included in the Mayoralty's budget; Open Data does not report it separately",
       "headcount": 120,
       "people": [],
       "software": [],
@@ -157,7 +166,9 @@
       "short": "NYPD",
       "name": "Police Department",
       "group": "safety",
-      "budget_millions": 6100,
+      "budget_agency": [
+        "056"
+      ],
       "headcount": 49000,
       "people": [
         {
@@ -189,7 +200,9 @@
       "short": "FDNY",
       "name": "Fire Department",
       "group": "safety",
-      "budget_millions": 2600,
+      "budget_agency": [
+        "057"
+      ],
       "headcount": 17300,
       "people": [
         {
@@ -214,7 +227,9 @@
       "short": "DOC",
       "name": "Department of Correction",
       "group": "safety",
-      "budget_millions": 1400,
+      "budget_agency": [
+        "072"
+      ],
       "headcount": 8700,
       "people": [],
       "software": [],
@@ -226,7 +241,9 @@
       "short": "Probation",
       "name": "Department of Probation",
       "group": "safety",
-      "budget_millions": 130,
+      "budget_agency": [
+        "781"
+      ],
       "headcount": 1100,
       "people": [],
       "software": [],
@@ -238,7 +255,9 @@
       "short": "NYCEM",
       "name": "Emergency Management",
       "group": "safety",
-      "budget_millions": 100,
+      "budget_agency": [
+        "017"
+      ],
       "headcount": 230,
       "people": [],
       "software": [],
@@ -248,9 +267,11 @@
     {
       "id": "hra",
       "short": "HRA",
-      "name": "Human Resources Administration",
+      "name": "Human Resources Administration (DSS)",
       "group": "hhs",
-      "budget_millions": 11500,
+      "budget_agency": [
+        "069"
+      ],
       "headcount": 12000,
       "people": [],
       "software": [
@@ -275,7 +296,9 @@
       "short": "DHS",
       "name": "Department of Homeless Services",
       "group": "hhs",
-      "budget_millions": 3900,
+      "budget_agency": [
+        "071"
+      ],
       "headcount": 1900,
       "people": [],
       "software": [],
@@ -293,7 +316,9 @@
       "short": "ACS",
       "name": "Administration for Children's Services",
       "group": "hhs",
-      "budget_millions": 2900,
+      "budget_agency": [
+        "068"
+      ],
       "headcount": 7000,
       "people": [],
       "software": [
@@ -312,7 +337,9 @@
       "short": "DOHMH",
       "name": "Health and Mental Hygiene",
       "group": "hhs",
-      "budget_millions": 2200,
+      "budget_agency": [
+        "816"
+      ],
       "headcount": 6500,
       "people": [],
       "software": [],
@@ -324,7 +351,9 @@
       "short": "Aging",
       "name": "Department for the Aging",
       "group": "hhs",
-      "budget_millions": 600,
+      "budget_agency": [
+        "125"
+      ],
       "headcount": 400,
       "people": [],
       "software": [],
@@ -336,7 +365,9 @@
       "short": "DYCD",
       "name": "Youth and Community Development",
       "group": "hhs",
-      "budget_millions": 1400,
+      "budget_agency": [
+        "260"
+      ],
       "headcount": 600,
       "people": [],
       "software": [],
@@ -348,7 +379,9 @@
       "short": "HPD",
       "name": "Housing Preservation and Development",
       "group": "econ",
-      "budget_millions": 1700,
+      "budget_agency": [
+        "806"
+      ],
       "headcount": 2700,
       "people": [],
       "software": [],
@@ -360,7 +393,9 @@
       "short": "DCP",
       "name": "Department of City Planning",
       "group": "econ",
-      "budget_millions": 50,
+      "budget_agency": [
+        "030"
+      ],
       "headcount": 350,
       "people": [],
       "software": [],
@@ -372,7 +407,9 @@
       "short": "DOB",
       "name": "Department of Buildings",
       "group": "econ",
-      "budget_millions": 270,
+      "budget_agency": [
+        "810"
+      ],
       "headcount": 1800,
       "people": [],
       "software": [
@@ -391,7 +428,9 @@
       "short": "SBS",
       "name": "Small Business Services",
       "group": "econ",
-      "budget_millions": 300,
+      "budget_agency": [
+        "801"
+      ],
       "headcount": 300,
       "people": [],
       "software": [],
@@ -403,7 +442,9 @@
       "short": "DCWP",
       "name": "Consumer and Worker Protection",
       "group": "econ",
-      "budget_millions": 50,
+      "budget_agency": [
+        "866"
+      ],
       "headcount": 450,
       "people": [],
       "software": [],
@@ -415,7 +456,9 @@
       "short": "DSNY",
       "name": "Department of Sanitation",
       "group": "ops",
-      "budget_millions": 2000,
+      "budget_agency": [
+        "827"
+      ],
       "headcount": 10000,
       "people": [],
       "software": [],
@@ -427,7 +470,9 @@
       "short": "DOT",
       "name": "Department of Transportation",
       "group": "ops",
-      "budget_millions": 1600,
+      "budget_agency": [
+        "841"
+      ],
       "headcount": 5800,
       "people": [],
       "software": [],
@@ -439,7 +484,9 @@
       "short": "DEP",
       "name": "Environmental Protection",
       "group": "ops",
-      "budget_millions": 1700,
+      "budget_agency": [
+        "826"
+      ],
       "headcount": 6100,
       "people": [],
       "software": [],
@@ -451,7 +498,9 @@
       "short": "DCAS",
       "name": "Citywide Administrative Services",
       "group": "ops",
-      "budget_millions": 1600,
+      "budget_agency": [
+        "856"
+      ],
       "headcount": 2300,
       "people": [],
       "software": [],
@@ -463,7 +512,9 @@
       "short": "Parks",
       "name": "Parks and Recreation",
       "group": "ops",
-      "budget_millions": 650,
+      "budget_agency": [
+        "846"
+      ],
       "headcount": 4500,
       "people": [],
       "software": [],
@@ -475,7 +526,9 @@
       "short": "DDC",
       "name": "Design and Construction",
       "group": "ops",
-      "budget_millions": 200,
+      "budget_agency": [
+        "850"
+      ],
       "headcount": 1400,
       "people": [],
       "software": [],
@@ -487,7 +540,9 @@
       "short": "DOF",
       "name": "Department of Finance",
       "group": "ops",
-      "budget_millions": 350,
+      "budget_agency": [
+        "836"
+      ],
       "headcount": 2000,
       "people": [],
       "software": [
@@ -506,7 +561,9 @@
       "short": "TLC",
       "name": "Taxi and Limousine Commission",
       "group": "ops",
-      "budget_millions": 60,
+      "budget_agency": [
+        "156"
+      ],
       "headcount": 600,
       "people": [],
       "software": [],
@@ -518,7 +575,9 @@
       "short": "DOE",
       "name": "Public Schools (DOE)",
       "group": "edu",
-      "budget_millions": 34000,
+      "budget_agency": [
+        "040"
+      ],
       "headcount": 134000,
       "people": [
         {
@@ -556,7 +615,9 @@
       "short": "DCLA",
       "name": "Cultural Affairs",
       "group": "edu",
-      "budget_millions": 250,
+      "budget_agency": [
+        "126"
+      ],
       "headcount": 70,
       "people": [],
       "software": [],
@@ -568,7 +629,9 @@
       "short": "Council",
       "name": "City Council",
       "group": "elect",
-      "budget_millions": 90,
+      "budget_agency": [
+        "102"
+      ],
       "headcount": 1000,
       "people": [
         {
@@ -593,7 +656,9 @@
       "short": "Comptroller",
       "name": "Comptroller's Office",
       "group": "elect",
-      "budget_millions": 130,
+      "budget_agency": [
+        "015"
+      ],
       "headcount": 800,
       "people": [
         {
@@ -618,7 +683,9 @@
       "short": "Public Advocate",
       "name": "Public Advocate",
       "group": "elect",
-      "budget_millions": 6,
+      "budget_agency": [
+        "101"
+      ],
       "headcount": 50,
       "people": [
         {
@@ -637,7 +704,9 @@
       "short": "BP Manhattan",
       "name": "Manhattan Borough President",
       "group": "elect",
-      "budget_millions": 8,
+      "budget_agency": [
+        "010"
+      ],
       "headcount": 60,
       "people": [
         {
@@ -656,7 +725,9 @@
       "short": "BP Bronx",
       "name": "Bronx Borough President",
       "group": "elect",
-      "budget_millions": 8,
+      "budget_agency": [
+        "011"
+      ],
       "headcount": 60,
       "people": [
         {
@@ -675,7 +746,9 @@
       "short": "BP Brooklyn",
       "name": "Brooklyn Borough President",
       "group": "elect",
-      "budget_millions": 8,
+      "budget_agency": [
+        "012"
+      ],
       "headcount": 60,
       "people": [
         {
@@ -694,7 +767,9 @@
       "short": "BP Queens",
       "name": "Queens Borough President",
       "group": "elect",
-      "budget_millions": 8,
+      "budget_agency": [
+        "013"
+      ],
       "headcount": 60,
       "people": [
         {
@@ -713,7 +788,9 @@
       "short": "BP Staten Is.",
       "name": "Staten Island Borough President",
       "group": "elect",
-      "budget_millions": 8,
+      "budget_agency": [
+        "014"
+      ],
       "headcount": 60,
       "people": [
         {
@@ -732,7 +809,9 @@
       "short": "DA Manhattan",
       "name": "Manhattan District Attorney",
       "group": "elect",
-      "budget_millions": 150,
+      "budget_agency": [
+        "901"
+      ],
       "headcount": 1600,
       "people": [
         {
@@ -751,7 +830,9 @@
       "short": "DA Bronx",
       "name": "Bronx District Attorney",
       "group": "elect",
-      "budget_millions": 120,
+      "budget_agency": [
+        "902"
+      ],
       "headcount": 1100,
       "people": [
         {
@@ -770,7 +851,9 @@
       "short": "DA Brooklyn",
       "name": "Brooklyn District Attorney",
       "group": "elect",
-      "budget_millions": 140,
+      "budget_agency": [
+        "903"
+      ],
       "headcount": 1300,
       "people": [
         {
@@ -789,7 +872,9 @@
       "short": "DA Queens",
       "name": "Queens District Attorney",
       "group": "elect",
-      "budget_millions": 90,
+      "budget_agency": [
+        "904"
+      ],
       "headcount": 900,
       "people": [
         {
@@ -808,7 +893,9 @@
       "short": "DA Staten Is.",
       "name": "Staten Island District Attorney",
       "group": "elect",
-      "budget_millions": 30,
+      "budget_agency": [
+        "905"
+      ],
       "headcount": 250,
       "people": [
         {
