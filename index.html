@@ -104,7 +104,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CL={hall:{n:'City Hall',s:'City Hall',ring:0},core:{n:"Mayor's office",s:"Mayor's office",ring:1},safety:{n:'Public safety',s:'Safety',ring:2},hhs:{n:'Health & human services',s:'Health & services',ring:2},econ:{n:'Housing, planning & economy',s:'Housing & economy',ring:2},ops:{n:'Operations & infrastructure',s:'Operations',ring:2},edu:{n:'Education & culture',s:'Education',ring:2},elect:{n:'Independently elected',s:'Elected',ring:3}};
 const RING=[0,250,570,905],RIM=1010;
 // Each section: data key, heading, field shown bold, field shown below it
-const SECS=[{k:'people',t:'Key people',a:'name',b:'title'},{k:'software',t:'Software they use',a:'name',b:'use'},{k:'facts',t:'Facts',a:'text',b:'source'},{k:'priorities',t:'What they care about',a:'text',b:'context'}];
+const SECS=[{k:'people',t:'Key people',a:'name',b:'title'},{k:'software',t:'Software they use',a:'name',b:'use'},{k:'facts',t:'Facts',a:'text',b:'source'}];
 let data=[],BUD=null,metric='budget',sel=null,hl=null,hits=null,K=1,nodes=[];
 const pos={},SECT=[];
 
